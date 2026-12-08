@@ -1,0 +1,20 @@
+CONFIGURACION RAPIDA MYSQL - CAR WASH
+
+1. Abre MySQL Workbench o la consola de MySQL.
+2. Ejecuta todo el archivo database.sql.
+3. Configura las variables de entorno de la ejecucion del servidor: 
+   DB_URL=jdbc:mysql://localhost:3306/carwash?useSSL=false&serverTimezone=America/Mexico_City&allowPublicKeyRetrieval=true
+   DB_USER=tu_usuario_mysql
+   DB_PASSWORD=tu_contrasena_mysql
+   No guardes tu contraseña real en Git.
+4. Compila y despliega el WAR en un servidor compatible con Jakarta Servlet 6.1 (por ejemplo Tomcat 11).
+5. Cuentas iniciales creadas automaticamente si no existen:
+   Administrador: admin / Admin123!
+   Vendedor: vendedor / Vendedor123!
+6. Cambia las contraseñas iniciales antes de usar el sistema en un entorno real.
+
+ROLES:
+- ADMINISTRADOR: puede gestionar paquetes, registrar tarjetas, registrar ventas y consultar historiales.
+- VENDEDOR: puede registrar ventas y consultar tarjetas/historiales. No puede gestionar paquetes ni dar de alta tarjetas.
+
+NOTA: La aplicacion no crea la base de datos por si sola; primero debe ejecutarse database.sql.

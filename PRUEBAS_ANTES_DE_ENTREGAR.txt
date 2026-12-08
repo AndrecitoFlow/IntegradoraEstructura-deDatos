@@ -1,0 +1,39 @@
+LISTA DE PRUEBAS - CAR WASH
+
+PREPARACION
+[ ] Ejecutar database.sql en MySQL Workbench.
+[ ] Configurar DB_URL, DB_USER y DB_PASSWORD en la ejecucion de Tomcat.
+[ ] Usar JDK 21 y Tomcat 11.
+[ ] Ejecutar mvn clean package y desplegar el WAR.
+
+AUTENTICACION Y ROLES
+[ ] Sin iniciar sesion, abrir /PantallaInicio.jsp: debe redirigir al login.
+[ ] Iniciar sesion como admin / Admin123!: debe entrar al panel.
+[ ] Como administrador, abrir Gestionar paquetes y Nueva Tarjeta.
+[ ] Cerrar sesion.
+[ ] Iniciar sesion como vendedor / Vendedor123!: debe entrar al panel.
+[ ] Como vendedor, abrir ventas y buscador de tarjetas.
+[ ] Como vendedor, escribir manualmente /GestionPaquetes.jsp: debe responder HTTP 403.
+[ ] Como vendedor, escribir manualmente /PaqueteServlet: las peticiones deben bloquearse por rol.
+[ ] Cerrar sesion y volver con el boton atras: las pantallas no deben mostrar informacion cacheada.
+
+PAQUETES
+[ ] Crear un paquete con precio y duracion validos.
+[ ] Intentar crear otro con el mismo nombre.
+[ ] Intentar precio negativo, cero, texto o duracion negativa.
+[ ] Editar un paquete y comprobar que no permita duplicar otro nombre.
+[ ] Eliminar un paquete y comprobar que ya no aparece en ventas.
+[ ] Reiniciar Tomcat y comprobar que los paquetes siguen en MySQL.
+
+TARJETAS Y SERVICIOS
+[ ] Registrar tarjeta con 8 bits binarios.
+[ ] Intentar registrar tarjeta repetida.
+[ ] Intentar tarjeta de 7 digitos o con letras.
+[ ] Registrar una venta con tarjeta y paquete existente.
+[ ] Manipular el campo precio desde el navegador: el servidor debe guardar el precio real del paquete.
+[ ] Buscar la tarjeta y comprobar su historial y contador.
+[ ] Reiniciar Tomcat y comprobar que tarjetas e historial siguen disponibles.
+
+CUENTAS DE DEMOSTRACION
+Administrador: admin / Admin123!
+Vendedor: vendedor / Vendedor123!
